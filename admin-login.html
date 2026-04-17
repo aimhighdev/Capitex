@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Access — Vaultora Capital</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A3D2E'/><path d='M14 16 L32 48 L50 16' stroke='%23D4A017' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M22 16 L32 36 L42 16' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-box" style="max-width:380px;">
+    <a class="auth-logo" href="../index.html">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#0A3D2E"/><path d="M8 10L20 32L32 10" stroke="#D4A017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10L20 22L26 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="auth-logo-name">Vaultora Capital<span>ADMIN ACCESS</span></div>
+    </a>
+    <h1>Admin Sign In</h1>
+    <p class="sub">Restricted access. Authorized personnel only.</p>
+    <div id="authError" class="auth-error"></div>
+    <form id="adminLoginForm">
+      <div class="auth-form-group"><label>Email</label><input id="email" type="email" required autocomplete="email"></div>
+      <div class="auth-form-group"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+      <button type="submit" class="auth-btn" id="loginBtn">Access Admin Panel</button>
+    </form>
+    <p class="auth-link"><a href="login.html">← Back to regular sign in</a></p>
+  </div>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  const app = initializeApp({ apiKey:"AIzaSyDqpisHE31KO0wEN3gQwWOYZPHpgUCVIGs", authDomain:"vaultora-site.firebaseapp.com", databaseURL:"https://vaultora-site-default-rtdb.firebaseio.com", projectId:"vaultora-site", storageBucket:"vaultora-site.firebasestorage.app", messagingSenderId:"45703389328", appId:"1:45703389328:web:d4c833fa32792eb8017815" });
+  const auth = getAuth(app), db = getDatabase(app);
+  document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    btn.disabled=true; btn.textContent='Verifying…';
+    try {
+      const cred = await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('password').value);
+      const snap = await get(ref(db, 'users/'+cred.user.uid+'/role'));
+      if (snap.val()==='admin') { window.location.href='admin.html'; }
+      else { const el=document.getElementById('authError'); el.textContent='Access denied. Admin privileges required.'; el.classList.add('show'); }
+    } catch(err) {
+      const el=document.getElementById('authError'); el.textContent='Invalid credentials.'; el.classList.add('show');
+    }
+    btn.disabled=false; btn.textContent='Access Admin Panel';
+  });
+</script>
+</body></html>

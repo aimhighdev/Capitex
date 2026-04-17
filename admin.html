@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Panel — Vaultora Capital</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A3D2E'/><path d='M14 16 L32 48 L50 16' stroke='%23D4A017' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M22 16 L32 36 L42 16' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <style>body{margin:0}.section-hidden{display:none}</style>
+</head>
+<body>
+
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand-name">Vaultora Capital<span>ADMIN PANEL</span></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-name" id="adminName">Admin</div>
+      <div class="user-email">Full Access <span class="admin-badge">ADMIN</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-section="overview" onclick="showSection('overview',this)"><span class="icon">📊</span> Overview</a>
+      <a class="nav-item" data-section="users" onclick="showSection('users',this)"><span class="icon">👥</span> Users</a>
+      <a class="nav-item" data-section="deposits" onclick="showSection('deposits',this)"><span class="icon">💳</span> Deposits</a>
+      <a class="nav-item" data-section="withdrawals" onclick="showSection('withdrawals',this)"><span class="icon">↑</span> Withdrawals</a>
+      <a class="nav-item" data-section="investments" onclick="showSection('investments',this)"><span class="icon">📈</span> Investments</a>
+      <a class="nav-item" data-section="broadcast" onclick="showSection('broadcast',this)"><span class="icon">📢</span> Broadcast</a>
+      <a class="nav-item" data-section="settings" onclick="showSection('settings',this)"><span class="icon">⚙️</span> Site Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="nav-item" href="../index.html"><span class="icon">🌐</span> View Site</a>
+      <a class="nav-item" id="logoutBtn"><span class="icon">🚪</span> Sign Out</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <div id="sec-overview">
+      <div class="dash-topbar">
+        <h1>Admin Overview <span class="admin-badge">FULL ACCESS</span></h1>
+        <div class="topbar-right">
+          <button class="topbar-btn outline" onclick="exportData()">📥 Export Data</button>
+          <button class="topbar-btn primary" onclick="showSection('broadcast',document.querySelector('[data-section=broadcast]'))">📢 Broadcast</button>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-val" id="statUsers">0</div><div class="stat-lbl">Total Users</div><div class="stat-change up" id="statUsersNew"></div></div>
+        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="statTotalDeposits">$0</div><div class="stat-lbl">Total Deposits</div><div class="stat-change up"></div></div>
+        <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="statActiveInv">0</div><div class="stat-lbl">Active Investors</div><div class="stat-change neutral"></div></div>
+        <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-val" id="statPending">0</div><div class="stat-lbl">Pending Approvals</div><div class="stat-change neutral">Need action</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h3>⏳ Pending Deposits</h3>
+          <div id="pendingDepositsOverview"></div>
+        </div>
+        <div class="dash-card">
+          <h3>🆕 Recent Signups</h3>
+          <div id="recentSignups"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="sec-users" class="section-hidden">
+      <div class="dash-topbar"><h1>User Management</h1></div>
+      <div class="dash-card full">
+        <div class="search-bar">
+          <input type="text" id="userSearch" placeholder="Search by name, email, country…" oninput="renderUsers()">
+          <select class="filter-select" id="userFilter" onchange="renderUsers()">
+            <option value="">All Users</option>
+            <option value="active">Active</option>
+            <option value="suspended">Suspended</option>
+            <option value="investing">Has Active Plan</option>
+          </select>
+        </div>
+        <table class="users-table" id="usersTable">
+          <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Plan</th><th>Balance</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="8" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DEPOSITS -->
+    <div id="sec-deposits" class="section-hidden">
+      <div class="dash-topbar"><h1>Deposit Management</h1></div>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="filterDeposits('pending',this)">⏳ Pending</button>
+        <button class="tab-btn" onclick="filterDeposits('approved',this)">✅ Approved</button>
+        <button class="tab-btn" onclick="filterDeposits('rejected',this)">❌ Rejected</button>
+        <button class="tab-btn" onclick="filterDeposits('all',this)">All</button>
+      </div>
+      <div class="dash-card full">
+        <table class="users-table" id="depositsTable">
+          <thead><tr><th>User</th><th>Amount</th><th>Method</th><th>Reference</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="depositsBody"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- WITHDRAWALS -->
+    <div id="sec-withdrawals" class="section-hidden">
+      <div class="dash-topbar"><h1>Withdrawal Requests</h1></div>
+      <div class="dash-card full">
+        <table class="users-table">
+          <thead><tr><th>User</th><th>Amount</th><th>Destination</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="withdrawBody"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INVESTMENTS -->
+    <div id="sec-investments" class="section-hidden">
+      <div class="dash-topbar"><h1>Investment Plans</h1></div>
+      <div class="dash-card full">
+        <table class="users-table">
+          <thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>Returns</th><th>Start Date</th><th>Actions</th></tr></thead>
+          <tbody id="investBody"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BROADCAST -->
+    <div id="sec-broadcast" class="section-hidden">
+      <div class="dash-topbar"><h1>Broadcast Message</h1></div>
+      <div class="dash-card" style="max-width:560px;">
+        <h3>📢 Send to All Users</h3>
+        <p style="font-size:14px;color:#6b7280;margin-bottom:18px;">Post an announcement visible to all users on their dashboard, and optionally send an email notification.</p>
+        <div class="auth-form-group"><label>Subject / Title</label><input id="bcSubject" type="text" placeholder="e.g. Important Update — Platform Maintenance"></div>
+        <div class="auth-form-group"><label>Message Body</label><textarea id="bcBody" style="width:100%;min-height:120px;padding:11px 14px;border:1.5px solid #d1ddd8;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;resize:vertical;" placeholder="Write your message to all users…"></textarea></div>
+        <div class="auth-form-group"><label>Target</label><select id="bcTarget"><option value="all">All Users</option><option value="investors">Investors Only</option><option value="no_plan">Users Without a Plan</option></select></div>
+        <div style="display:flex;gap:10px;">
+          <button class="auth-btn" style="flex:1;" onclick="sendBroadcast()">Send Broadcast</button>
+          <button class="auth-btn" style="flex:1;background:#f3f4f6;color:#374151;" onclick="previewBroadcast()">Preview</button>
+        </div>
+        <div id="bcMsg" style="margin-top:10px;font-size:13px;color:#16a34a;display:none;"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="sec-settings" class="section-hidden">
+      <div class="dash-topbar"><h1>Site Settings</h1></div>
+      <div class="dash-card" style="max-width:520px;">
+        <h3>⚙️ Platform Configuration</h3>
+        <div class="auth-form-group"><label>Platform Status</label><select id="setPlatformStatus"><option value="active">🟢 Active — All systems normal</option><option value="maintenance">🟡 Maintenance Mode</option><option value="paused">🔴 Paused — No new signups</option></select></div>
+        <div class="auth-form-group"><label>Deposit Minimum (USD)</label><input id="setMinDeposit" type="number" value="100"></div>
+        <div class="auth-form-group"><label>Withdrawal Minimum (USD)</label><input id="setMinWithdraw" type="number" value="100"></div>
+        <div class="auth-form-group"><label>Support Email</label><input id="setSupportEmail" type="email" value="advisors@vaultora.capital"></div>
+        <button class="auth-btn" onclick="saveSettings()">Save Settings</button>
+        <div id="settingsMsg" style="margin-top:10px;font-size:13px;color:#16a34a;display:none;">✓ Settings saved.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- User Detail Modal -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal-box" style="max-width:520px;">
+    <button class="modal-close" onclick="closeUserModal()">✕</button>
+    <h2 id="modalUserName">User Details</h2>
+    <p class="sub" id="modalUserEmail"></p>
+    <div id="modalUserBody" style="font-size:14px;color:#374151;line-height:1.8;"></div>
+    <div style="display:flex;gap:10px;margin-top:18px;">
+      <button class="action-btn approve" id="modalCreditBtn" onclick="creditUser()">+ Credit Wallet</button>
+      <button class="action-btn suspend" id="modalSuspendBtn" onclick="toggleSuspend()">Suspend</button>
+      <button class="action-btn view" id="modalRoleBtn" onclick="makeAdmin()">Make Admin</button>
+    </div>
+    <div style="margin-top:14px;">
+      <label style="font-size:12px;font-weight:600;color:#0A3D2E;display:block;margin-bottom:6px;">Credit Amount (USD)</label>
+      <div style="display:flex;gap:8px;">
+        <input type="number" id="creditAmount" placeholder="Amount to credit" style="flex:1;padding:9px 12px;border:1.5px solid #d1ddd8;border-radius:8px;font-size:14px;outline:none;">
+        <select id="creditType" style="padding:9px 12px;border:1.5px solid #d1ddd8;border-radius:8px;font-size:13px;outline:none;">
+          <option value="deposit">Deposit</option>
+          <option value="return">Return</option>
+          <option value="bonus">Bonus</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, get, update, set, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDqpisHE31KO0wEN3gQwWOYZPHpgUCVIGs",
+    authDomain: "vaultora-site.firebaseapp.com",
+    databaseURL: "https://vaultora-site-default-rtdb.firebaseio.com",
+    projectId: "vaultora-site",
+    storageBucket: "vaultora-site.firebasestorage.app",
+    messagingSenderId: "45703389328",
+    appId: "1:45703389328:web:d4c833fa32792eb8017815"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  let allUsers = {};
+  let currentAdmin = null;
+  let selectedUserId = null;
+  let depositFilter = 'pending';
+
+  window.showSection = function(name, el) {
+    document.querySelectorAll('.dash-main > div').forEach(d => d.classList.add('section-hidden'));
+    document.getElementById('sec-' + name).classList.remove('section-hidden');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+    if (window.innerWidth < 900) document.getElementById('sidebar').classList.remove('open');
+  };
+
+  document.getElementById('sidebarToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await signOut(auth); window.location.href = 'login.html';
+  });
+
+  function fmt(n) { return '$' + parseFloat(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—'; }
+
+  window.renderUsers = function() {
+    const search = document.getElementById('userSearch')?.value.toLowerCase() || '';
+    const filter = document.getElementById('userFilter')?.value || '';
+    const tbody = document.getElementById('usersBody');
+    const users = Object.entries(allUsers);
+    const filtered = users.filter(([uid, u]) => {
+      const matchSearch = !search || JSON.stringify(u).toLowerCase().includes(search);
+      const matchFilter = !filter || (filter === 'active' && u.status !== 'suspended') || (filter === 'suspended' && u.status === 'suspended') || (filter === 'investing' && u.activePlanName);
+      return matchSearch && matchFilter;
+    });
+    if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No users found.</td></tr>'; return; }
+    tbody.innerHTML = filtered.map(([uid, u]) => `
+      <tr>
+        <td><strong>${u.firstName||''} ${u.lastName||''}</strong></td>
+        <td style="font-size:13px;">${u.email||'—'}</td>
+        <td>${u.country||'—'}</td>
+        <td>${u.activePlanName||'<span style="color:#9ca3af;">None</span>'}</td>
+        <td>${fmt(u.walletBalance)}</td>
+        <td><span class="status-dot ${u.status==='suspended'?'suspended':'active'}"></span>${u.status||'active'}</td>
+        <td style="font-size:12px;">${fmtDate(u.joinedAt)}</td>
+        <td style="display:flex;gap:6px;">
+          <button class="action-btn view" onclick="openUserModal('${uid}')">View</button>
+          <button class="action-btn ${u.status==='suspended'?'approve':'suspend'}" onclick="quickToggle('${uid}','${u.status}')">${u.status==='suspended'?'Restore':'Suspend'}</button>
+        </td>
+      </tr>
+    `).join('');
+  };
+
+  window.filterDeposits = function(status, btn) {
+    depositFilter = status;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderDeposits();
+  };
+
+  function renderDeposits() {
+    const tbody = document.getElementById('depositsBody');
+    let rows = [];
+    Object.entries(allUsers).forEach(([uid, u]) => {
+      const txs = u.transactions || {};
+      Object.entries(txs).forEach(([txId, tx]) => {
+        if (tx.type === 'deposit' && (depositFilter === 'all' || tx.status === depositFilter)) {
+          rows.push({ uid, txId, user: u, tx });
+        }
+      });
+    });
+    rows.sort((a,b) => new Date(b.tx.date) - new Date(a.tx.date));
+    if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No ${depositFilter} deposits.</td></tr>`; return; }
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.user.firstName||''} ${r.user.lastName||''}</strong><br><span style="font-size:11px;color:#9ca3af;">${r.user.email||''}</span></td>
+        <td style="font-weight:700;color:#0A3D2E;">${fmt(r.tx.amount)}</td>
+        <td>${r.tx.method||'—'}</td>
+        <td style="font-size:12px;color:#6b7280;">${r.uid.slice(0,8).toUpperCase()}</td>
+        <td style="font-size:12px;">${fmtDate(r.tx.date)}</td>
+        <td><span class="tx-badge ${r.tx.status}">${r.tx.status}</span></td>
+        <td style="display:flex;gap:6px;">
+          ${r.tx.status==='pending'?`<button class="action-btn approve" onclick="approveDeposit('${r.uid}','${r.txId}',${r.tx.amount})">Approve</button><button class="action-btn suspend" onclick="rejectDeposit('${r.uid}','${r.txId}')">Reject</button>`:'<span style="font-size:12px;color:#9ca3af;">Processed</span>'}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function renderWithdrawals() {
+    const tbody = document.getElementById('withdrawBody');
+    let rows = [];
+    Object.entries(allUsers).forEach(([uid, u]) => {
+      Object.entries(u.transactions||{}).forEach(([txId, tx]) => {
+        if (tx.type === 'withdrawal') rows.push({ uid, txId, user: u, tx });
+      });
+    });
+    rows.sort((a,b) => new Date(b.tx.date) - new Date(a.tx.date));
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No withdrawal requests.</td></tr>'; return; }
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.user.firstName||''} ${r.user.lastName||''}</strong></td>
+        <td style="font-weight:700;color:#dc2626;">${fmt(Math.abs(r.tx.amount))}</td>
+        <td style="font-size:12px;">${r.tx.description||'—'}</td>
+        <td style="font-size:12px;">${fmtDate(r.tx.date)}</td>
+        <td><span class="tx-badge ${r.tx.status}">${r.tx.status}</span></td>
+        <td>${r.tx.status==='pending'?`<button class="action-btn approve" onclick="approveWithdraw('${r.uid}','${r.txId}',${Math.abs(r.tx.amount)})">Approve</button>`:'—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderInvestments() {
+    const tbody = document.getElementById('investBody');
+    const rows = Object.entries(allUsers).filter(([,u]) => u.activePlanName);
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No active investments.</td></tr>'; return; }
+    tbody.innerHTML = rows.map(([uid, u]) => `
+      <tr>
+        <td><strong>${u.firstName||''} ${u.lastName||''}</strong><br><span style="font-size:11px;color:#9ca3af;">${u.email}</span></td>
+        <td>${u.activePlanName||'—'}</td>
+        <td>${fmt(u.totalInvested)}</td>
+        <td style="color:#D4A017;font-weight:700;">${u.activePlanReturns||'—'}</td>
+        <td style="font-size:12px;">${fmtDate(u.activePlanStartDate)}</td>
+        <td><button class="action-btn view" onclick="openUserModal('${uid}')">Manage</button></td>
+      </tr>
+    `).join('');
+  }
+
+  window.approveDeposit = async function(uid, txId, amount) {
+    if (!confirm(`Approve deposit of ${fmt(amount)} for user?`)) return;
+    const u = allUsers[uid];
+    const newBal = (u.walletBalance || 0) + amount;
+    await update(ref(db, `users/${uid}`), { walletBalance: newBal });
+    await update(ref(db, `users/${uid}/transactions/${txId}`), { status: 'approved', approvedAt: new Date().toISOString(), approvedBy: currentAdmin.uid });
+    alert(`Deposit approved. New balance: ${fmt(newBal)}`);
+  };
+
+  window.rejectDeposit = async function(uid, txId) {
+    if (!confirm('Reject this deposit request?')) return;
+    await update(ref(db, `users/${uid}/transactions/${txId}`), { status: 'rejected' });
+    alert('Deposit rejected.');
+  };
+
+  window.approveWithdraw = async function(uid, txId, amount) {
+    if (!confirm(`Approve withdrawal of ${fmt(amount)}?`)) return;
+    const u = allUsers[uid];
+    await update(ref(db, `users/${uid}`), { walletBalance: Math.max(0, (u.walletBalance||0) - amount) });
+    await update(ref(db, `users/${uid}/transactions/${txId}`), { status: 'approved' });
+    alert('Withdrawal approved.');
+  };
+
+  window.quickToggle = async function(uid, status) {
+    const newStatus = status === 'suspended' ? 'active' : 'suspended';
+    await update(ref(db, `users/${uid}`), { status: newStatus });
+    alert(`User ${newStatus}.`);
+  };
+
+  window.openUserModal = function(uid) {
+    selectedUserId = uid;
+    const u = allUsers[uid];
+    document.getElementById('modalUserName').textContent = `${u.firstName||''} ${u.lastName||''}`;
+    document.getElementById('modalUserEmail').textContent = u.email;
+    document.getElementById('modalUserBody').innerHTML = `
+      <strong>Country:</strong> ${u.country||'—'}<br>
+      <strong>Phone:</strong> ${u.phone||'—'}<br>
+      <strong>Status:</strong> ${u.status||'active'}<br>
+      <strong>Role:</strong> ${u.role||'user'}<br>
+      <strong>Plan:</strong> ${u.activePlanName||'None'}<br>
+      <strong>Wallet:</strong> ${fmt(u.walletBalance)}<br>
+      <strong>Invested:</strong> ${fmt(u.totalInvested)}<br>
+      <strong>Returns:</strong> ${fmt(u.totalReturns)}<br>
+      <strong>Joined:</strong> ${fmtDate(u.joinedAt)}
+    `;
+    document.getElementById('userModal').classList.add('open');
+  };
+
+  window.closeUserModal = function() { document.getElementById('userModal').classList.remove('open'); };
+
+  window.creditUser = async function() {
+    const amount = parseFloat(document.getElementById('creditAmount').value);
+    const type = document.getElementById('creditType').value;
+    if (!amount || amount <= 0 || !selectedUserId) return;
+    const u = allUsers[selectedUserId];
+    const newBal = (u.walletBalance||0) + amount;
+    const totalReturns = type === 'return' ? (u.totalReturns||0) + amount : (u.totalReturns||0);
+    await update(ref(db, `users/${selectedUserId}`), { walletBalance: newBal, totalReturns });
+    const txRef = push(ref(db, `users/${selectedUserId}/transactions`));
+    await update(txRef, { type, description:`Admin credit — ${type}`, amount, method:'admin', date:new Date().toISOString(), status:'approved' });
+    alert(`${fmt(amount)} credited as ${type}. New balance: ${fmt(newBal)}`);
+    closeUserModal();
+  };
+
+  window.toggleSuspend = async function() {
+    if (!selectedUserId) return;
+    const u = allUsers[selectedUserId];
+    const newStatus = u.status === 'suspended' ? 'active' : 'suspended';
+    await update(ref(db, `users/${selectedUserId}`), { status: newStatus });
+    alert(`User ${newStatus}.`); closeUserModal();
+  };
+
+  window.makeAdmin = async function() {
+    if (!selectedUserId || !confirm('Grant admin access to this user? They will have full access.')) return;
+    await update(ref(db, `users/${selectedUserId}`), { role: 'admin' });
+    alert('Admin role granted.'); closeUserModal();
+  };
+
+  window.sendBroadcast = async function() {
+    const subject = document.getElementById('bcSubject').value;
+    const body = document.getElementById('bcBody').value;
+    if (!subject || !body) { alert('Please fill in subject and message.'); return; }
+    const bcRef = push(ref(db, 'broadcasts'));
+    await update(bcRef, { subject, body, target: document.getElementById('bcTarget').value, sentAt: new Date().toISOString(), sentBy: currentAdmin.uid });
+    const msg = document.getElementById('bcMsg');
+    msg.textContent = '✓ Broadcast sent to all targeted users.'; msg.style.display='block';
+    setTimeout(() => msg.style.display='none', 4000);
+  };
+
+  window.previewBroadcast = function() {
+    alert(`PREVIEW\n\nSubject: ${document.getElementById('bcSubject').value}\n\n${document.getElementById('bcBody').value}`);
+  };
+
+  window.saveSettings = async function() {
+    await update(ref(db, 'settings'), {
+      platformStatus: document.getElementById('setPlatformStatus').value,
+      minDeposit: parseFloat(document.getElementById('setMinDeposit').value),
+      minWithdraw: parseFloat(document.getElementById('setMinWithdraw').value),
+      supportEmail: document.getElementById('setSupportEmail').value
+    });
+    const msg = document.getElementById('settingsMsg');
+    msg.style.display='block'; setTimeout(()=>msg.style.display='none',3000);
+  };
+
+  window.exportData = function() {
+    const csv = ['Name,Email,Country,Plan,Balance,Status,Joined'].concat(
+      Object.values(allUsers).map(u => `"${u.firstName} ${u.lastName}","${u.email}","${u.country}","${u.activePlanName||''}","${u.walletBalance||0}","${u.status||'active'}","${u.joinedAt||''}"`)
+    ).join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'vaultora-users-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+  };
+
+  // Auth guard
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = 'admin-login.html'; return; }
+    const snap = await get(ref(db, 'users/' + user.uid + '/role'));
+    if (snap.val() !== 'admin') { window.location.href = 'dashboard.html'; return; }
+    currentAdmin = user;
+    document.getElementById('adminName').textContent = user.displayName || user.email;
+
+    // Load all users live
+    onValue(ref(db, 'users'), (snap) => {
+      allUsers = snap.val() || {};
+      const userList = Object.values(allUsers);
+      const pendingDeps = userList.reduce((n, u) => n + Object.values(u.transactions||{}).filter(t=>t.type==='deposit'&&t.status==='pending').length, 0);
+      const totalDeps = userList.reduce((s, u) => s + Object.values(u.transactions||{}).filter(t=>t.type==='deposit'&&t.status==='approved').reduce((a,t)=>a+(t.amount||0),0), 0);
+      document.getElementById('statUsers').textContent = userList.length;
+      document.getElementById('statTotalDeposits').textContent = fmt(totalDeps);
+      document.getElementById('statActiveInv').textContent = userList.filter(u=>u.activePlanName).length;
+      document.getElementById('statPending').textContent = pendingDeps;
+
+      // Recent signups widget
+      const recent = userList.sort((a,b)=>new Date(b.joinedAt)-new Date(a.joinedAt)).slice(0,5);
+      document.getElementById('recentSignups').innerHTML = recent.map(u=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px;"><span>${u.firstName||''} ${u.lastName||''} <span style="color:#9ca3af;">${u.country||''}</span></span><span style="color:#6b7280;">${fmtDate(u.joinedAt)}</span></div>`).join('') || '<div class="empty-state">No users yet.</div>';
+
+      // Pending deposits widget
+      let pendingRows = [];
+      Object.entries(allUsers).forEach(([uid, u]) => {
+        Object.entries(u.transactions||{}).forEach(([txId, tx]) => {
+          if (tx.type==='deposit' && tx.status==='pending') pendingRows.push({uid,txId,u,tx});
+        });
+      });
+      document.getElementById('pendingDepositsOverview').innerHTML = pendingRows.slice(0,5).map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px;"><span><strong>${r.u.firstName||''} ${r.u.lastName||''}</strong> — ${r.tx.method||'bank'}</span><span style="display:flex;align-items:center;gap:8px;"><strong style="color:#0A3D2E;">${fmt(r.tx.amount)}</strong><button class="action-btn approve" onclick="approveDeposit('${r.uid}','${r.txId}',${r.tx.amount})">✓</button></span></div>`).join('') || '<div class="empty-state">No pending deposits. ✅</div>';
+
+      renderUsers(); renderDeposits(); renderWithdrawals(); renderInvestments();
+    });
+  });
+</script>
+</body>
+</html>

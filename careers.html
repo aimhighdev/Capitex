@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Careers — Vaultora Capital | Join Our Team</title>
+  <meta name="description" content="Join the Vaultora Capital team. We're hiring financial advisors, developers, and client success specialists to help democratize wealth-building.">
+  <link rel="canonical" href="https://vaultora.capital/pages/careers">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A3D2E'/><path d='M14 16 L32 48 L50 16' stroke='%23D4A017' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M22 16 L32 36 L42 16' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="../assets/js/main.js"></script>
+  <style>
+    .job-card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--ring);transition:transform .22s,box-shadow .22s;cursor:pointer}
+    .job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .job-tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+    .tag-full{background:#f0fdf4;color:#166534}.tag-part{background:#fefce8;color:#854d0e}.tag-remote{background:#f0f9ff;color:#075985}
+    .job-card h3{font-size:18px;font-weight:700;color:var(--emerald);margin-bottom:6px}
+    .job-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+    .job-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .job-chip{font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);border:1px solid var(--ring);padding:4px 10px;border-radius:8px}
+    .apply-modal{position:fixed;inset:0;background:rgba(5,20,14,.55);backdrop-filter:blur(4px);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+    .apply-modal.open{display:flex}
+    .apply-box{background:#fff;border-radius:20px;padding:32px;max-width:500px;width:100%;box-shadow:0 32px 80px rgba(0,0,0,.25);position:relative;max-height:90vh;overflow-y:auto}
+    .apply-box h2{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--emerald);margin-bottom:4px}
+    .apply-close{position:absolute;top:14px;right:16px;border:none;background:var(--bg);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--emerald);margin-bottom:5px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--ring);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--emerald3)}
+    .perk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+    .perk{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--ring);display:flex;gap:14px;align-items:flex-start}
+    .perk-icon{font-size:26px;flex-shrink:0}
+    .perk h4{font-size:15px;font-weight:700;color:var(--emerald);margin-bottom:4px}
+    .perk p{font-size:13px;color:var(--muted);line-height:1.5}
+    @media(max-width:600px){.perk-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="nav" role="navigation">
+  <div class="row">
+    <a class="brand" href="../index.html">
+      <div class="brand-logo"><svg viewBox="0 0 40 40" fill="none"><path d="M6 8 L20 32 L34 8" stroke="#D4A017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 8 L20 22 L27 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="brand-name">Vaultora Capital<span>Wealth Engineered for Everyone</span></div>
+    </a>
+    <button id="menuBtn" class="menu-pill" aria-expanded="false" aria-controls="menuPanel">Menu ▾</button>
+  </div>
+</nav>
+<div id="menuPanel" class="menu-panel" hidden>
+  <div class="menu-title">Quick Links</div>
+  <div class="menu-grid">
+    <a class="menu-tile" href="../index.html">Home</a><a class="menu-tile" href="investments.html">Investments</a>
+    <a class="menu-tile" href="loans.html">Loans</a><a class="menu-tile" href="partnership.html">Partnership</a>
+    <a class="menu-tile" href="about.html">About Us</a><a class="menu-tile" href="contact.html">Contact</a>
+    <a class="menu-tile" href="login.html">🔐 Sign In</a><a class="menu-tile" href="signup.html">✨ Get Started</a>
+  </div>
+</div>
+
+<main id="main-content">
+<div class="container">
+
+  <div class="page-header">
+    <div class="section-label" style="color:var(--gold);margin-bottom:10px;">We're Hiring</div>
+    <h1>Build the Future of Accessible Wealth</h1>
+    <p>Join a team on a mission to make institutional-grade financial programs available to everyone. Remote-friendly, impact-driven, and growing fast.</p>
+  </div>
+
+  <!-- PERKS -->
+  <section class="section" aria-labelledby="perks-title">
+    <div class="section-label">Why Vaultora</div>
+    <h2 class="section-title" id="perks-title">What You'll Get</h2>
+    <div class="perk-grid">
+      <div class="perk reveal"><div class="perk-icon">🌍</div><div><h4>Remote-First Culture</h4><p>Work from anywhere. We have team members across 4 continents and async-first communication.</p></div></div>
+      <div class="perk reveal"><div class="perk-icon">📈</div><div><h4>Competitive Compensation</h4><p>Market-rate salaries, performance bonuses, and equity participation for senior roles.</p></div></div>
+      <div class="perk reveal"><div class="perk-icon">🧠</div><div><h4>Learning Budget</h4><p>$1,000/year per employee for courses, certifications, and conference attendance.</p></div></div>
+      <div class="perk reveal"><div class="perk-icon">💳</div><div><h4>Investment Account Access</h4><p>All full-time employees get a complimentary Vaultora Growth Plan enrollment after 6 months.</p></div></div>
+      <div class="perk reveal"><div class="perk-icon">🏖</div><div><h4>Flexible PTO</h4><p>Unlimited vacation policy with a minimum 15-day requirement. We mean it — rest matters.</p></div></div>
+      <div class="perk reveal"><div class="perk-icon">🤝</div><div><h4>Mission-Driven Work</h4><p>Your work directly enables families to access financial tools previously reserved for the wealthy.</p></div></div>
+    </div>
+  </section>
+
+  <!-- JOB LISTINGS -->
+  <section class="section" aria-labelledby="jobs-title">
+    <div class="section-label">Open Positions</div>
+    <h2 class="section-title" id="jobs-title">Current Openings</h2>
+    <div class="grid-2">
+
+      <div class="job-card reveal" onclick="openApply('Senior Financial Advisor')">
+        <span class="job-tag tag-full">Full-Time</span>
+        <span class="job-tag tag-remote" style="margin-left:6px;">Remote</span>
+        <h3>Senior Financial Advisor</h3>
+        <div class="job-meta"><span class="job-chip">📍 Remote</span><span class="job-chip">💰 $60K–$90K</span><span class="job-chip">🏦 Investments</span></div>
+        <p>Guide clients through investment program selection, onboarding, and portfolio management. Build long-term relationships with high-value accounts and provide expert financial guidance.</p>
+        <a class="btn emerald tiny" onclick="openApply('Senior Financial Advisor');event.stopPropagation()">Apply Now</a>
+      </div>
+
+      <div class="job-card reveal" onclick="openApply('Client Success Manager')">
+        <span class="job-tag tag-full">Full-Time</span>
+        <span class="job-tag tag-remote" style="margin-left:6px;">Remote</span>
+        <h3>Client Success Manager</h3>
+        <div class="job-meta"><span class="job-chip">📍 Remote</span><span class="job-chip">💰 $45K–$65K</span><span class="job-chip">👥 Client Relations</span></div>
+        <p>Own the post-onboarding client experience. Ensure clients understand their programs, resolve issues quickly, and maintain high satisfaction rates across a growing global client base.</p>
+        <a class="btn emerald tiny" onclick="openApply('Client Success Manager');event.stopPropagation()">Apply Now</a>
+      </div>
+
+      <div class="job-card reveal" onclick="openApply('Full-Stack Web Developer')">
+        <span class="job-tag tag-full">Full-Time</span>
+        <span class="job-tag tag-remote" style="margin-left:6px;">Remote</span>
+        <h3>Full-Stack Web Developer</h3>
+        <div class="job-meta"><span class="job-chip">📍 Remote</span><span class="job-chip">💰 $70K–$110K</span><span class="job-chip">💻 Engineering</span></div>
+        <p>Build and maintain the Vaultora platform. Work with Firebase, vanilla JS, and modern CSS. Own the investor dashboard, admin panel, and public-facing marketing site.</p>
+        <a class="btn emerald tiny" onclick="openApply('Full-Stack Web Developer');event.stopPropagation()">Apply Now</a>
+      </div>
+
+      <div class="job-card reveal" onclick="openApply('Compliance & KYC Analyst')">
+        <span class="job-tag tag-part">Part-Time</span>
+        <span class="job-tag tag-remote" style="margin-left:6px;">Remote</span>
+        <h3>Compliance &amp; KYC Analyst</h3>
+        <div class="job-meta"><span class="job-chip">📍 Remote</span><span class="job-chip">💰 $30K–$50K</span><span class="job-chip">⚖️ Compliance</span></div>
+        <p>Review KYC submissions, flag compliance risks, and ensure Vaultora's operations meet regional regulatory requirements across our global client base.</p>
+        <a class="btn emerald tiny" onclick="openApply('Compliance & KYC Analyst');event.stopPropagation()">Apply Now</a>
+      </div>
+
+      <div class="job-card reveal" onclick="openApply('Marketing & Growth Specialist')">
+        <span class="job-tag tag-full">Full-Time</span>
+        <span class="job-tag tag-remote" style="margin-left:6px;">Remote</span>
+        <h3>Marketing &amp; Growth Specialist</h3>
+        <div class="job-meta"><span class="job-chip">📍 Remote</span><span class="job-chip">💰 $40K–$60K</span><span class="job-chip">📣 Marketing</span></div>
+        <p>Drive user acquisition through content, email campaigns, SEO, and referral programs. Own the growth funnel from awareness to account activation.</p>
+        <a class="btn emerald tiny" onclick="openApply('Marketing & Growth Specialist');event.stopPropagation()">Apply Now</a>
+      </div>
+
+      <div class="job-card reveal" onclick="openApply('General Application')">
+        <span class="job-tag" style="background:#f3f4f6;color:#6b7280;">Open Application</span>
+        <h3>Don't See Your Role?</h3>
+        <div class="job-meta"><span class="job-chip">📍 Remote</span><span class="job-chip">🌐 All Departments</span></div>
+        <p>We're always interested in talented people who share our mission. Send a general application and tell us what you'd bring to Vaultora Capital.</p>
+        <a class="btn outline tiny" onclick="openApply('General Application');event.stopPropagation()">Send General Application</a>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- Apply Modal -->
+<div class="apply-modal" id="applyModal">
+  <div class="apply-box">
+    <button class="apply-close" onclick="closeApply()">✕</button>
+    <h2>Apply: <span id="applyRole"></span></h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">We review every application personally. You'll hear back within 5 business days.</p>
+    <form id="applyForm">
+      <input type="hidden" id="applyRoleField" name="role">
+      <input type="hidden" name="service_id" value="vaultora_mail">
+      <input type="hidden" name="user_id" value="rehsTZvYwaK4aHFAWULEemAa1UpR9kVtLe">
+      <input type="hidden" name="template_id" value="careers_template">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group"><label>First Name</label><input name="first_name" placeholder="Jane" required></div>
+        <div class="form-group"><label>Last Name</label><input name="last_name" placeholder="Doe" required></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input name="email" type="email" placeholder="jane@example.com" required></div>
+      <div class="form-group"><label>LinkedIn or Portfolio URL</label><input name="portfolio" type="url" placeholder="https://linkedin.com/in/yourname"></div>
+      <div class="form-group"><label>Years of Relevant Experience</label>
+        <select name="experience">
+          <option value="0-1">0–1 years</option><option value="1-3">1–3 years</option>
+          <option value="3-5">3–5 years</option><option value="5-10">5–10 years</option><option value="10+">10+ years</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Why do you want to join Vaultora? (2–3 sentences)</label><textarea name="motivation" rows="4" placeholder="Tell us what excites you about this role and our mission…" required></textarea></div>
+      <button type="submit" class="btn emerald" style="width:100%;" id="applySubmitBtn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="brand-name">Vaultora Capital<span>Wealth Engineered for Everyone</span></div><p>Structured investment programs and financial coaching for families and businesses worldwide.</p></div>
+      <div class="footer-col"><h4>Programs</h4><a href="investments.html">Investments</a><a href="loans.html">Loans</a><a href="partnership.html">Partnership</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h4>Account</h4><a href="login.html">Sign In</a><a href="signup.html">Get Started</a></div>
+    </div>
+    <div class="footer-bottom"><p>© <span id="year" class="year-auto"></span> Vaultora Capital. All rights reserved.</p></div>
+  </div>
+</footer>
+<button id="toTop" class="to-top">↑</button>
+<button id="chatAvatar" class="chat-avatar">💬</button>
+<div id="chatTeaser" class="chat-teaser">Questions about roles? →</div>
+
+<script>
+function openApply(role){
+  document.getElementById('applyRole').textContent=role;
+  document.getElementById('applyRoleField').value=role;
+  document.getElementById('applyModal').classList.add('open');
+}
+function closeApply(){ document.getElementById('applyModal').classList.remove('open'); }
+document.getElementById('applyForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('applySubmitBtn');
+  btn.disabled=true; btn.textContent='Submitting…';
+  const data=new FormData(this);
+  const params={};
+  data.forEach((v,k)=>params[k]=v);
+  params.template_params={...params, reply_to:'advisors@vaultora.capital'};
+  try{
+    await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:'vaultora_mail',template_id:'careers_template',user_id:'rehsTZvYwaK4aHFAWULEemAa1UpR9kVtLe',template_params:params})});
+    closeApply();
+    const t=document.createElement('div');
+    t.className='fs-toast'; t.textContent='Application submitted! We\'ll review and respond within 5 business days.';
+    document.body.appendChild(t);
+    requestAnimationFrame(()=>t.classList.add('visible'));
+    setTimeout(()=>{t.classList.remove('visible');setTimeout(()=>t.remove(),300);},5000);
+  }catch(err){
+    alert('Submission failed. Please email careers@vaultora.capital directly.');
+  }
+  btn.disabled=false; btn.textContent='Submit Application';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Check Your Eligibility — Vaultora Capital</title>
+  <meta name="description" content="Find out which Vaultora Capital programs you qualify for. Free 2-minute eligibility screening — no commitment required.">
+  <link rel="canonical" href="https://vaultora.capital/pages/eligibility">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A3D2E'/><path d='M14 16 L32 48 L50 16' stroke='%23D4A017' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M22 16 L32 36 L42 16' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="../assets/js/main.js"></script>
+  <style>
+    .quiz-wrap{max-width:620px;margin:0 auto}
+    .prog-bar{height:6px;background:#d1ddd8;border-radius:999px;margin-bottom:28px;overflow:hidden}
+    .prog-fill{height:100%;background:linear-gradient(90deg,#0A3D2E,#D4A017);border-radius:999px;transition:width .4s ease}
+    .step{display:none}.step.active{display:block;animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .q-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#0A3D2E;margin-bottom:6px}
+    .q-hint{font-size:14px;color:#6b7280;margin-bottom:22px}
+    .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+    .opt{padding:16px 14px;border:1.5px solid #d1ddd8;border-radius:14px;background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:#374151;cursor:pointer;text-align:left;transition:all .18s;display:flex;align-items:center;gap:10px}
+    .opt:hover{border-color:#0A3D2E;background:#f0fdf4;color:#0A3D2E}
+    .opt.sel{border-color:#0A3D2E;background:#f0fdf4;color:#0A3D2E}
+    .opt-em{font-size:22px;flex-shrink:0}
+    .snav{display:flex;gap:10px;margin-top:8px}
+    .sbk{padding:11px 20px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;background:#f3f4f6;color:#6b7280}
+    .sfwd{flex:1;padding:11px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,#0A3D2E,#0f5240);color:#fff;transition:all .2s}
+    .sfwd:disabled{opacity:.4;cursor:not-allowed}
+    .res-hero{background:linear-gradient(135deg,#0A3D2E,#1a6b52);border-radius:20px;padding:32px;color:#fff;text-align:center;margin-bottom:20px}
+    .res-hero h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:8px}
+    .res-hero p{color:rgba(255,255,255,.8);font-size:15px;margin-bottom:22px}
+    .res-list{display:grid;gap:10px;margin-bottom:22px}
+    .res-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 16px;text-align:left;display:flex;align-items:center;gap:12px}
+    .res-item .ri{font-size:24px;flex-shrink:0}
+    .res-item h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:2px}
+    .res-item p{font-size:13px;color:rgba(255,255,255,.7);margin:0}
+    .elig-input{width:100%;padding:11px 14px;border:1.5px solid #d1ddd8;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;margin-bottom:12px}
+    .elig-input:focus{border-color:#0A3D2E}
+    .elig-label{display:block;font-size:12.5px;font-weight:600;color:#0A3D2E;margin-bottom:5px}
+    @media(max-width:560px){.opt-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="nav" role="navigation">
+  <div class="row">
+    <a class="brand" href="../index.html">
+      <div class="brand-logo"><svg viewBox="0 0 40 40" fill="none"><path d="M6 8 L20 32 L34 8" stroke="#D4A017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 8 L20 22 L27 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="brand-name">Vaultora Capital<span>Wealth Engineered for Everyone</span></div>
+    </a>
+    <button id="menuBtn" class="menu-pill" aria-expanded="false" aria-controls="menuPanel">Menu ▾</button>
+  </div>
+</nav>
+<div id="menuPanel" class="menu-panel" hidden>
+  <div class="menu-title">Quick Links</div>
+  <div class="menu-grid">
+    <a class="menu-tile" href="../index.html">Home</a><a class="menu-tile" href="investments.html">Investments</a>
+    <a class="menu-tile" href="loans.html">Loans</a><a class="menu-tile" href="partnership.html">Partnership</a>
+    <a class="menu-tile" href="about.html">About Us</a><a class="menu-tile" href="contact.html">Contact</a>
+    <a class="menu-tile" href="login.html">🔐 Sign In</a><a class="menu-tile" href="signup.html">✨ Get Started</a>
+  </div>
+</div>
+
+<main id="main-content">
+<div class="container">
+  <div class="page-header">
+    <div class="section-label" style="color:var(--gold);margin-bottom:10px;">Free · 2 Minutes · No Commitment</div>
+    <h1>Check Your Eligibility</h1>
+    <p>Answer 5 quick questions and we'll instantly show which Vaultora programs fit your situation.</p>
+  </div>
+
+  <section class="section">
+    <div class="quiz-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:600;color:var(--muted)" id="stepLbl">Step 1 of 5</span>
+        <span style="font-size:13px;color:var(--gold);font-weight:700" id="pctLbl">0% complete</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+      <!-- Q1 -->
+      <div class="step active" id="s1">
+        <div class="q-title">What is your primary financial goal?</div>
+        <div class="q-hint">Choose the option that fits best — programs can be combined later.</div>
+        <div class="opt-grid">
+          <button class="opt" data-k="goal" data-v="invest" onclick="pick(this)"><span class="opt-em">📈</span>Grow &amp; invest my money</button>
+          <button class="opt" data-k="goal" data-v="loan" onclick="pick(this)"><span class="opt-em">🏦</span>Get a loan or financing</button>
+          <button class="opt" data-k="goal" data-v="debt" onclick="pick(this)"><span class="opt-em">🆘</span>Resolve debt problems</button>
+          <button class="opt" data-k="goal" data-v="partner" onclick="pick(this)"><span class="opt-em">🤝</span>Co-invest as a partner</button>
+          <button class="opt" data-k="goal" data-v="coach" onclick="pick(this)"><span class="opt-em">📚</span>Financial coaching</button>
+          <button class="opt" data-k="goal" data-v="all" onclick="pick(this)"><span class="opt-em">🌐</span>Multiple goals</button>
+        </div>
+        <div class="snav"><button class="sfwd" id="fwd1" onclick="go(2)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="step" id="s2">
+        <div class="q-title">What is your approximate monthly income?</div>
+        <div class="q-hint">This helps match you to realistic program tiers.</div>
+        <div class="opt-grid">
+          <button class="opt" data-k="income" data-v="under1k" onclick="pick(this)"><span class="opt-em">💵</span>Under $1,000/mo</button>
+          <button class="opt" data-k="income" data-v="1k3k" onclick="pick(this)"><span class="opt-em">💵</span>$1,000 – $3,000/mo</button>
+          <button class="opt" data-k="income" data-v="3k7k" onclick="pick(this)"><span class="opt-em">💵</span>$3,000 – $7,000/mo</button>
+          <button class="opt" data-k="income" data-v="7k15k" onclick="pick(this)"><span class="opt-em">💰</span>$7,000 – $15,000/mo</button>
+          <button class="opt" data-k="income" data-v="15kplus" onclick="pick(this)"><span class="opt-em">💰</span>$15,000+/mo</button>
+          <button class="opt" data-k="income" data-v="none" onclick="pick(this)"><span class="opt-em">🔄</span>Between jobs</button>
+        </div>
+        <div class="snav"><button class="sbk" onclick="go(1)">← Back</button><button class="sfwd" id="fwd2" onclick="go(3)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="step" id="s3">
+        <div class="q-title">How much capital can you invest or deploy?</div>
+        <div class="q-hint">Determines which investment tiers and loan amounts apply to you.</div>
+        <div class="opt-grid">
+          <button class="opt" data-k="capital" data-v="under500" onclick="pick(this)"><span class="opt-em">🌱</span>Under $500</button>
+          <button class="opt" data-k="capital" data-v="500to5k" onclick="pick(this)"><span class="opt-em">🌿</span>$500 – $5,000</button>
+          <button class="opt" data-k="capital" data-v="5kto25k" onclick="pick(this)"><span class="opt-em">🌳</span>$5,000 – $25,000</button>
+          <button class="opt" data-k="capital" data-v="25kto100k" onclick="pick(this)"><span class="opt-em">🏦</span>$25,000 – $100,000</button>
+          <button class="opt" data-k="capital" data-v="100kplus" onclick="pick(this)"><span class="opt-em">🏛</span>$100,000+</button>
+          <button class="opt" data-k="capital" data-v="seeking" onclick="pick(this)"><span class="opt-em">🔍</span>Seeking funding first</button>
+        </div>
+        <div class="snav"><button class="sbk" onclick="go(2)">← Back</button><button class="sfwd" id="fwd3" onclick="go(4)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="step" id="s4">
+        <div class="q-title">Do you have existing debt or obligations?</div>
+        <div class="q-hint">Honest answers help us recommend the right starting point for you.</div>
+        <div class="opt-grid">
+          <button class="opt" data-k="debt" data-v="none" onclick="pick(this)"><span class="opt-em">✅</span>No significant debt</button>
+          <button class="opt" data-k="debt" data-v="manageable" onclick="pick(this)"><span class="opt-em">📊</span>Some debt, manageable</button>
+          <button class="opt" data-k="debt" data-v="struggling" onclick="pick(this)"><span class="opt-em">⚠️</span>Struggling to keep up</button>
+          <button class="opt" data-k="debt" data-v="serious" onclick="pick(this)"><span class="opt-em">🆘</span>Serious debt situation</button>
+        </div>
+        <div class="snav"><button class="sbk" onclick="go(3)">← Back</button><button class="sfwd" id="fwd4" onclick="go(5)" disabled>Continue →</button></div>
+      </div>
+
+      <!-- Q5 — Contact -->
+      <div class="step" id="s5">
+        <div class="q-title">Where should we send your results?</div>
+        <div class="q-hint">We'll email your personalized program matches. No spam, ever.</div>
+        <label class="elig-label">Full Name</label>
+        <input class="elig-input" id="eligName" type="text" placeholder="Your full name">
+        <label class="elig-label">Email Address</label>
+        <input class="elig-input" id="eligEmail" type="email" placeholder="jane@example.com">
+        <label class="elig-label">Country</label>
+        <select class="elig-input" id="eligCountry">
+          <option value="US" selected>🇺🇸 United States</option><option value="CA">🇨🇦 Canada</option>
+          <option value="GB">🇬🇧 United Kingdom</option><option value="AU">🇦🇺 Australia</option>
+          <option value="NG">🇳🇬 Nigeria</option><option value="GH">🇬🇭 Ghana</option>
+          <option value="PH">🇵🇭 Philippines</option><option value="KE">🇰🇪 Kenya</option>
+          <option value="OTHER">🌍 Other</option>
+        </select>
+        <div class="snav"><button class="sbk" onclick="go(4)">← Back</button><button class="sfwd" onclick="showResults()">See My Results →</button></div>
+      </div>
+
+      <!-- Results -->
+      <div class="step" id="sRes">
+        <div class="res-hero">
+          <div style="font-size:48px;margin-bottom:12px">🎉</div>
+          <h2>Great news, <span id="resName">Investor</span>!</h2>
+          <p>Based on your answers, here are the Vaultora programs you qualify for:</p>
+          <div class="res-list" id="resList"></div>
+          <a class="btn primary" href="signup.html" style="display:flex;justify-content:center;margin-bottom:12px;text-decoration:none;">Open Free Account &amp; Get Started</a>
+          <a href="contact.html" style="color:rgba(255,255,255,.7);font-size:14px;">Speak to an advisor first →</a>
+        </div>
+        <div class="disclaimer-box">
+          <p><strong>Note:</strong> Results are indicative only and do not guarantee program approval. Final acceptance is subject to full application review, KYC verification, and partner institution criteria.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="brand-name">Vaultora Capital<span>Wealth Engineered for Everyone</span></div><p>Structured investment programs and financial coaching for families and businesses worldwide.</p></div>
+      <div class="footer-col"><h4>Programs</h4><a href="investments.html">Investments</a><a href="loans.html">Loans</a><a href="partnership.html">Partnership</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h4>Account</h4><a href="login.html">Sign In</a><a href="signup.html">Get Started</a></div>
+    </div>
+    <div class="footer-bottom"><p>© <span id="year" class="year-auto"></span> Vaultora Capital. All rights reserved.</p></div>
+  </div>
+</footer>
+<button id="toTop" class="to-top">↑</button>
+<button id="chatAvatar" class="chat-avatar">💬</button>
+<div id="chatTeaser" class="chat-teaser">Need help? →</div>
+
+<script>
+const A={};let cur=1;
+function pick(btn){
+  btn.closest('.opt-grid').querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  A[btn.dataset.k]=btn.dataset.v;
+  const f=document.getElementById('fwd'+cur);
+  if(f)f.disabled=false;
+}
+function go(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  cur=n;
+  const pct=Math.round(((n-1)/5)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('pctLbl').textContent=pct+'% complete';
+  document.getElementById('stepLbl').textContent='Step '+n+' of 5';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showResults(){
+  const name=document.getElementById('eligName').value.trim();
+  const email=document.getElementById('eligEmail').value.trim();
+  if(!name||!email){alert('Please enter your name and email to see your results.');return;}
+  const progs=[];
+  const {goal,capital,debt}=A;
+  if(goal==='invest'||goal==='all'||goal==='partner'){
+    if(capital==='500to5k'||capital==='under500') progs.push({i:'🌱',n:'Foundation Investment Plan',d:'Starter tier from $500 · 6–10% expected annual return'});
+    if(capital==='5kto25k') progs.push({i:'📈',n:'Growth Investment Plan',d:'From $5,000 · 12–18% expected annual return'});
+    if(capital==='25kto100k'||capital==='100kplus') progs.push({i:'🏛',n:'Elite Wealth Plan',d:'From $25,000 · 18–28% expected annual return'});
+    if(capital==='25kto100k'||capital==='100kplus'||goal==='partner') progs.push({i:'🤝',n:'Partnership Investment',d:'Co-invest in vetted institutional deals'});
+  }
+  if(goal==='loan'||goal==='all'||capital==='seeking') progs.push({i:'🏦',n:'Personal or Business Loan',d:'Flexible terms · Partner bank network · Fast decisions'});
+  if(goal==='debt'||goal==='all'||debt==='struggling'||debt==='serious') progs.push({i:'🆘',n:'Debt Relief Support',d:'Creditor negotiations · Structured payoff plans'});
+  if(goal==='coach'||goal==='all') progs.push({i:'📚',n:'Financial Coaching',d:'Budgeting, savings, and cash flow optimization'});
+  if(!progs.length) progs.push({i:'💬',n:'General Consultation',d:'Our advisors will assess your situation personally'});
+
+  document.getElementById('resName').textContent=name.split(' ')[0];
+  document.getElementById('resList').innerHTML=progs.map(p=>`<div class="res-item"><span class="ri">${p.i}</span><div><h4>${p.n}</h4><p>${p.d}</p></div></div>`).join('');
+
+  // Notify via EmailJS
+  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:'vaultora_mail',template_id:'eligibility_template',user_id:'rehsTZvYwaK4aHFAWULEemAa1UpR9kVtLe',template_params:{to_name:name,to_email:email,programs:progs.map(p=>p.n).join(', '),country:document.getElementById('eligCountry').value,reply_to:'advisors@vaultora.capital'}})}).catch(()=>{});
+
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sRes').classList.add('active');
+  document.getElementById('progFill').style.width='100%';
+  document.getElementById('pctLbl').textContent='100% complete';
+  document.getElementById('stepLbl').textContent='Results ready ✓';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
